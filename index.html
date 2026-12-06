@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Exam System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="container">
+            <div class="login-card">
+                <h1><i class="fas fa-user-graduate"></i> Online Exam System</h1>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="student-id">Student ID</label>
+                        <input type="text" id="student-id" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Page -->
+    <div id="instructions-page" class="page">
+        <div class="container">
+            <div class="instructions-card">
+                <h1><i class="fas fa-book-open"></i> Exam Instructions</h1>
+                <div class="instructions-content">
+                    <h3>Important Rules:</h3>
+                    <ul>
+                        <li>Do not switch tabs or minimize the window</li>
+                        <li>Stay in fullscreen mode throughout the exam</li>
+                        <li>Do not use external devices or applications</li>
+                        <li>Keep your webcam active and visible</li>
+                        <li>Answer all questions within the time limit</li>
+                    </ul>
+                    <h3>Anti-Cheating Measures:</h3>
+                    <ul>
+                        <li>Tab switching will be detected and logged</li>
+                        <li>Exiting fullscreen will trigger warnings</li>
+                        <li>Inactivity will be monitored</li>
+                        <li>After 3 violations, exam will auto-submit</li>
+                    </ul>
+                </div>
+                <button id="start-exam-btn" class="btn-primary">Start Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Page -->
+    <div id="exam-page" class="page">
+        <div class="exam-header">
+            <div class="timer">
+                <i class="fas fa-clock"></i>
+                <span id="timer-display">30:00</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="warnings">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="warning-count">0</span>
+            </div>
+        </div>
+        <div class="exam-container">
+            <div class="question-section">
+                <div class="question-card">
+                    <h2 id="question-number">Question 1</h2>
+                    <p id="question-text">What is the capital of France?</p>
+                    <div class="options" id="options">
+                        <div class="option" data-option="A">
+                            <input type="radio" name="answer" value="A" id="option-A">
+                            <label for="option-A">Paris</label>
+                        </div>
+                        <div class="option" data-option="B">
+                            <input type="radio" name="answer" value="B" id="option-B">
+                            <label for="option-B">London</label>
+                        </div>
+                        <div class="option" data-option="C">
+                            <input type="radio" name="answer" value="C" id="option-C">
+                            <label for="option-C">Berlin</label>
+                        </div>
+                        <div class="option" data-option="D">
+                            <input type="radio" name="answer" value="D" id="option-D">
+                            <label for="option-D">Madrid</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button id="prev-btn" class="btn-secondary"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <button id="next-btn" class="btn-primary">Next <i class="fas fa-chevron-right"></i></button>
+                    <button id="submit-btn" class="btn-danger">Submit Exam</button>
+                </div>
+            </div>
+            <div class="sidebar">
+                <div class="question-palette">
+                    <h3>Question Palette</h3>
+                    <div class="palette-grid" id="palette-grid">
+                        <!-- Questions will be added here -->
+                    </div>
+                </div>
+                <div class="webcam-section">
+                    <h3><i class="fas fa-video"></i> Webcam</h3>
+                    <div class="webcam-container">
+                        <video id="webcam" autoplay muted></video>
+                        <div class="recording-indicator">
+                            <i class="fas fa-circle"></i> Recording...
+                        </div>
+                    </div>
+                </div>
+                <div class="activity-log">
+                    <h3><i class="fas fa-history"></i> Activity Log</h3>
+                    <div class="log-entries" id="activity-log">
+                        <!-- Activity entries will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Page -->
+    <div id="result-page" class="page">
+        <div class="container">
+            <div class="result-card">
+                <h1><i class="fas fa-trophy"></i> Exam Completed</h1>
+                <div class="result-stats">
+                    <div class="stat">
+                        <h3>Total Questions</h3>
+                        <p id="total-questions">10</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Answered</h3>
+                        <p id="answered-questions">8</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Score</h3>
+                        <p id="score">80%</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Warnings</h3>
+                        <p id="final-warnings">2</p>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <h3>Question Review</h3>
+                    <div id="question-review">
+                        <!-- Question review will be added here -->
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn-primary">Take Another Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Warning Modal -->
+    <div id="warning-modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-exclamation-triangle"></i> Warning!</h2>
+            <p id="warning-message">Suspicious activity detected.</p>
+            <p>Violations: <span id="modal-warning-count">1</span>/3</p>
+            <button id="warning-acknowledge" class="btn-primary">Acknowledge</button>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-question-circle"></i> Confirm Submission</h2>
+            <p>Are you sure you want to submit the exam?</p>
+            <div class="modal-buttons">
+                <button id="confirm-submit" class="btn-danger">Yes, Submit</button>
+                <button id="cancel-submit" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
